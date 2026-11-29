@@ -1,17 +1,19 @@
 {
-  "name": "archvision",
-  "version": "1.0.0",
-  "description": "",
-  "main": "script.js",
+  "name": "archvision7",
+  "version": "2.0.0",
+  "private": true,
+  "description": "ARCHVISION.7 architecture studio website and admin API",
+  "main": "server.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "start": "node server.js",
+    "test": "node --test",
+    "check": "node --check server.js && node --check validation.js"
   },
-  "keywords": [],
-  "author": "",
-  "license": "ISC",
+  "engines": { "node": ">=20" },
   "type": "commonjs",
   "dependencies": {
     "dotenv": "^18.0.10",
-    "express": "^5.3.0"
+    "express": "^5.3.0",
+    "pg": "^8.16.3"
   }
 }

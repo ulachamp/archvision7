@@ -32,8 +32,7 @@ const translations = {
     interior: "Interyer",
     modern: "Zamonaviy",
     formError: "Iltimos, barcha maydonlarni to‘ldiring.",
-    formBackendRequired: "Eslatma: Telegramga xabar yuborish uchun alohida backend/serverni deploy qilib ulash kerak. GitHub Pages formani o‘zi yubora olmaydi.",
-    formDemo: "Xabar yuborilmadi. Telegramga yuborish uchun alohida backend/server kerak; u hozir ulanmagan."
+    formDemo: "Xabar yuborilmadi: GitHub Pages server ishlatmaydi. Saytni Render backendiga joylang."
   },
 
   ru: {
@@ -68,8 +67,7 @@ const translations = {
     interior: "Интерьер",
     modern: "Современные",
     formError: "Пожалуйста, заполните все поля.",
-    formBackendRequired: "Примечание: для отправки сообщения в Telegram нужно отдельно развернуть и подключить backend/сервер. GitHub Pages сама не отправляет форму.",
-    formDemo: "Сообщение не отправлено. Для отправки в Telegram нужен отдельный backend/сервер; сейчас он не подключён."
+    formDemo: "Сообщение не отправлено: GitHub Pages не запускает сервер. Разместите сайт с backend на Render."
   },
 
   en: {
@@ -104,11 +102,11 @@ const translations = {
     interior: "Interior",
     modern: "Modern",
     formError: "Please fill in all fields.",
-    formBackendRequired: "Note: a separate backend/server must be deployed and connected to send messages to Telegram. GitHub Pages cannot process this form by itself.",
-    formDemo: "Message not sent. A separate backend/server is required to send this message to Telegram, and none is connected."
+    formDemo: "Message not sent: GitHub Pages cannot run a server. Deploy the site with its backend on Render."
   }
 };
 
+const managedContent = {};
 // LANGUAGE SWITCHER
 const languageSelect = document.getElementById("language");
 
@@ -133,6 +131,12 @@ function changeLanguage(lang) {
   filters[2].textContent = dictionary.interior;
   filters[3].textContent = dictionary.modern;
 
+  if (lang === "uz") {
+    document.querySelectorAll("[data-site-content]").forEach(element => {
+      const value = managedContent[element.dataset.siteContent];
+      if (value) element.textContent = value;
+    });
+  }
   document.documentElement.lang = lang;
   localStorage.setItem("archvision-language", lang);
 }
@@ -145,8 +149,21 @@ changeLanguage(savedLanguage);
 
 languageSelect.addEventListener("change", event => {
   changeLanguage(event.target.value);
-  formStatus.textContent = translations[event.target.value].formBackendRequired;
 });
+
+fetch("/api/content").then(response => response.ok ? response.json() : {}).then(content => {
+  Object.assign(managedContent, content || {});
+  if (languageSelect.value === "uz") {
+    document.querySelectorAll("[data-site-content]").forEach(element => {
+      const value = managedContent[element.dataset.siteContent];
+      if (value) element.textContent = value;
+    });
+  }
+  const contactInfo = document.getElementById("contactInfo");
+  if (contactInfo) contactInfo.textContent = [managedContent.contactPhone, managedContent.contactEmail].filter(Boolean).join(" · ");
+}).catch(() => {});
+loadManagedProjects();
+loadManagedServices();
 
 // MOBILE MENU
 const menuBtn = document.getElementById("menuBtn");
@@ -164,36 +181,109 @@ document.querySelectorAll(".nav a").forEach(link => {
 
 // PROJECT FILTER
 const filterButtons = document.querySelectorAll(".filter");
-const projectCards = document.querySelectorAll(".project-card");
-
-filterButtons.forEach(button => {
-  button.addEventListener("click", () => {
-    filterButtons.forEach(item => item.classList.remove("active"));
-    button.classList.add("active");
-
-    const selected = button.dataset.filter;
-
-    projectCards.forEach(card => {
-      const categories = card.dataset.category.split(" ");
-
-      if (selected === "all" || categories.includes(selected)) {
-        card.classList.remove("hidden");
-      } else {
-        card.classList.add("hidden");
-      }
-    });
+function filterProjectCards(selected) {
+  document.querySelectorAll(".project-card").forEach(card => {
+    const categories = (card.dataset.category || "").split(" ");
+    card.classList.toggle("hidden", selected !== "all" && !categories.includes(selected));
   });
-});
-
+}
+filterButtons.forEach(button => button.addEventListener("click", () => {
+  filterButtons.forEach(item => item.classList.remove("active"));
+  button.classList.add("active");
+  filterProjectCards(button.dataset.filter);
+}));
+async function loadManagedProjects() {
+  try {
+    const response = await fetch("/api/projects");
+    if (!response.ok) return;
+    const projects = await response.json();
+    if (!Array.isArray(projects) || !projects.length) return;
+    const grid = document.querySelector(".project-grid");
+    grid.replaceChildren();
+    projects.forEach(project => {
+      const card = document.createElement("article");
+      card.className = "project-card";
+      card.dataset.category = project.category || "other";
+      card.tabIndex = 0;
+      card.setAttribute("role", "button");
+      card.setAttribute("aria-label", project.title + " — tafsilot");
+      if (project.imageUrl) {
+        const image = document.createElement("img");
+        image.src = project.imageUrl;
+        image.alt = project.title;
+        image.loading = "lazy";
+        card.append(image);
+      }
+      const info = document.createElement("div");
+      info.className = "project-info";
+      const copy = document.createElement("div");
+      const title = document.createElement("h3");
+      const description = document.createElement("p");
+      title.textContent = project.title;
+      description.textContent = project.description || project.category || "";
+      copy.append(title, description);
+      const arrow = document.createElement("span");
+      arrow.textContent = "↗";
+      info.append(copy, arrow);
+      card.append(info);
+      const openDetails = () => {
+        let dialog = document.getElementById("projectDetail");
+        if (!dialog) {
+          dialog = document.createElement("dialog");
+          dialog.id = "projectDetail";
+          dialog.className = "project-dialog";
+          const close = document.createElement("button");
+          close.className = "project-dialog-close";
+          close.type = "button";
+          close.textContent = "×";
+          close.setAttribute("aria-label", "Yopish");
+          close.onclick = () => dialog.close();
+          dialog.append(close, document.createElement("h2"), document.createElement("p"));
+          dialog.addEventListener("click", event => { if (event.target === dialog) dialog.close(); });
+          document.body.append(dialog);
+        }
+        dialog.querySelector("h2").textContent = project.title;
+        dialog.querySelector("p").textContent = project.description || "";
+        dialog.showModal();
+      };
+      card.addEventListener("click", openDetails);
+      card.addEventListener("keydown", event => { if (event.key === "Enter" || event.key === " ") { event.preventDefault(); openDetails(); } });
+      grid.append(card);
+    });
+    filterProjectCards(document.querySelector(".filter.active")?.dataset.filter || "all");
+  } catch (_) { /* Static Pages keeps its built-in portfolio. */ }
+}
+async function loadManagedServices() {
+  try {
+    const response = await fetch("/api/services");
+    if (!response.ok) return;
+    const services = await response.json();
+    if (!Array.isArray(services) || !services.length) return;
+    const list = document.querySelector(".service-list");
+    list.replaceChildren();
+    services.forEach((service, index) => {
+      const row = document.createElement("div");
+      row.className = "service-item";
+      const number = document.createElement("span");
+      number.textContent = String(index + 1).padStart(2, "0");
+      const title = document.createElement("h3");
+      title.textContent = service.title;
+      const arrow = document.createElement("span");
+      arrow.textContent = "↗";
+      row.append(number, title, arrow);
+      list.append(row);
+    });
+  } catch (_) { /* Use built-in service list when the API is unavailable. */ }
+}
 
 const contactForm = document.getElementById("contactForm");
 const formStatus = document.getElementById("formStatus");
-formStatus.textContent = translations[languageSelect.value].formBackendRequired;
 
-contactForm.addEventListener("submit", (event) => {
+contactForm.addEventListener("submit", async (event) => {
   event.preventDefault();
 
   const lang = languageSelect.value;
+
   const data = {
     name: document.getElementById("name").value.trim(),
     phone: document.getElementById("phone").value.trim(),
@@ -205,6 +295,33 @@ contactForm.addEventListener("submit", (event) => {
     return;
   }
 
-  // GitHub Pages only serves static files; Telegram delivery needs a separately deployed backend.
-  formStatus.textContent = translations[lang].formDemo;
+  const button = contactForm.querySelector("button[type='submit']");
+  button.disabled = true;
+  button.textContent = "Yuborilmoqda...";
+
+  try {
+    const response = await fetch("/api/contact", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify(data)
+    });
+
+    let result = {};
+    try { result = await response.json(); } catch (_) {}
+    if (!response.ok) {
+      if (response.status === 404) throw new Error(translations[lang].formDemo);
+      throw new Error(result.message || translations[lang].formDemo);
+    }
+
+    formStatus.textContent = result.message;
+    contactForm.reset();
+
+  } catch (error) {
+    formStatus.textContent = error instanceof TypeError ? translations[lang].formDemo : (error.message || translations[lang].formDemo);
+  } finally {
+    button.disabled = false;
+    button.textContent = translations[lang].send;
+  }
 });

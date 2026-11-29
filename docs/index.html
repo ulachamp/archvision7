@@ -39,7 +39,7 @@
     <div class="hero-content">
       <p class="eyebrow" data-i18n="eyebrow">ARXITEKTURA • DIZAYN • 3D</p>
       <h1 data-i18n="heroTitle">Kelajakni<br>biz bilan <span>loyihalang.</span></h1>
-      <p class="hero-desc" data-i18n="heroDesc">
+      <p class="hero-desc" data-i18n="heroDesc" data-site-content="heroDesc">
         Har bir makonda o‘ziga xoslik. Har bir loyihada mukammallik.
       </p>
       <a href="#projects" class="primary-btn" data-i18n="explore">Loyihalarni ko‘rish ↗</a>
@@ -55,7 +55,7 @@
     <div class="section-label">01 / INTRODUCTION</div>
     <div>
       <h2 data-i18n="introTitle">Biz makonlarni emas, <span>kelajakni</span> yaratamiz.</h2>
-      <p data-i18n="introDesc">
+      <p data-i18n="introDesc" data-site-content="introDesc">
         ARCHVISION.7 — zamonaviy arxitektura, interyer va 3D vizualizatsiya orqali yangi imkoniyatlarni yaratuvchi ijodiy platforma.
       </p>
     </div>
@@ -131,7 +131,7 @@
     <div class="about-text">
       <div class="section-label">04 / ABOUT US</div>
       <h2 data-i18n="aboutTitle">Har bir detalda <span>mukammallik.</span></h2>
-      <p data-i18n="aboutDesc">Bizning maqsadimiz — estetikani, qulaylikni va zamonaviy arxitekturani yagona makonda birlashtirish.</p>
+      <p data-i18n="aboutDesc" data-site-content="aboutDesc">Bizning maqsadimiz — estetikani, qulaylikni va zamonaviy arxitekturani yagona makonda birlashtirish.</p>
       <a href="#contact" class="text-link" data-i18n="contactUs">Biz bilan bog‘laning ↗</a>
     </div>
   </section>
@@ -139,7 +139,8 @@
   <section class="contact section" id="contact">
     <div class="section-label">05 / CONTACT</div>
     <h2 data-i18n="contactTitle">Loyihangizni <span>boshlaymizmi?</span></h2>
-    <p data-i18n="contactDesc">G‘oyangizni biz bilan baham ko‘ring.</p>
+    <p data-i18n="contactDesc" data-site-content="contactDesc">G‘oyangizni biz bilan baham ko‘ring.</p>
+    <p id="contactInfo" class="muted"></p>
 
     <form id="contactForm">
       <input type="text" id="name" placeholder="Ismingiz" required>
@@ -147,7 +148,7 @@
       <textarea id="message" placeholder="Loyihangiz haqida yozing..." required></textarea>
       <button class="primary-btn" type="submit" data-i18n="send">Xabar yuborish ↗</button>
     </form>
-    <p id="formStatus" class="form-status" aria-live="polite">Eslatma: Telegramga xabar yuborish uchun alohida backend/serverni deploy qilib ulash kerak. GitHub Pages formani o‘zi yubora olmaydi.</p>
+    <p id="formStatus" class="form-status" aria-live="polite"></p>
   </section>
 </main>
 

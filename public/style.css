@@ -498,3 +498,5 @@ button, input, textarea {
     text-align: center;
   }
 }
+
+.project-dialog{position:fixed;inset:50% auto auto 50%;transform:translate(-50%,-50%);width:min(680px,90vw);padding:42px;background:#191919;color:#f5f4f0;border:1px solid #555;border-radius:8px}.project-dialog::backdrop{background:#000b}.project-dialog h2{font:600 30px 'Playfair Display',serif}.project-dialog p{color:#bbb;line-height:1.8}.project-dialog-close{position:absolute;right:14px;top:10px;border:0;background:none;color:#fff;font-size:28px;cursor:pointer}.project-card[role=button]{cursor:pointer}.project-card[role=button]:focus-visible{outline:2px solid #c7b99c;outline-offset:4px}
