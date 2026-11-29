@@ -5,6 +5,7 @@ const { promisify } = require('node:util');
 const path = require('node:path');
 const { Pool } = require('pg');
 const { contactInput, projectInput, serviceInput, safeText } = require('./validation');
+const telegramBot = require('./telegram-bot');
 
 const app = express();
 const PORT = Number(process.env.PORT || 3000);
@@ -39,7 +40,9 @@ const schema = [
   'CREATE INDEX IF NOT EXISTS inquiries_created ON inquiries(created_at DESC)',
   'CREATE TABLE IF NOT EXISTS services (id UUID PRIMARY KEY, title TEXT NOT NULL, description TEXT NOT NULL DEFAULT \'\', sort_order INTEGER NOT NULL DEFAULT 0, created_at TIMESTAMPTZ NOT NULL DEFAULT now())',
   'CREATE TABLE IF NOT EXISTS site_content (key TEXT PRIMARY KEY, value TEXT NOT NULL, updated_at TIMESTAMPTZ NOT NULL DEFAULT now())',
-  'CREATE TABLE IF NOT EXISTS site_daily_views (day DATE PRIMARY KEY, views INTEGER NOT NULL DEFAULT 0)'
+  'CREATE TABLE IF NOT EXISTS site_daily_views (day DATE PRIMARY KEY, views INTEGER NOT NULL DEFAULT 0)',
+  'CREATE TABLE IF NOT EXISTS telegram_bot_state (chat_id TEXT PRIMARY KEY, state JSONB NOT NULL, updated_at TIMESTAMPTZ NOT NULL DEFAULT now())',
+  'CREATE TABLE IF NOT EXISTS telegram_bot_updates (update_id BIGINT PRIMARY KEY, body JSONB NOT NULL, received_at TIMESTAMPTZ NOT NULL DEFAULT now(), processed_at TIMESTAMPTZ)'
 ].join(';');
 
 async function initDatabase() {
@@ -116,13 +119,14 @@ async function deliverInquiry(id) {
     return false;
   }
 }
+telegramBot.setInquiryDelivery(deliverInquiry);
 
 app.get('/health', async (_req, res) => {
   try { await pool.query('SELECT 1'); res.json({ ok: true }); }
   catch (_) { res.status(503).json({ ok: false }); }
 });
-app.get('/admin', (_req, res) => res.sendFile(path.join(PUBLIC_DIR, 'admin', 'index.html')));
-app.get('/admin/*splat', (_req, res) => res.sendFile(path.join(PUBLIC_DIR, 'admin', 'index.html')));
+app.post(telegramBot.webhookPath, (req,res) => telegramBot.receiveWebhook(pool,req,res));
+app.get('/admin', (_req, res) => res.type('text/plain').send('Admin boshqaruvi Telegram botda. Botga /admin yuboring.'));
 
 app.get('/api/projects', async (_req, res, next) => {
   try { const r = await pool.query("SELECT * FROM projects WHERE status='published' ORDER BY created_at DESC"); res.json(r.rows.map(publicProject)); } catch (e) { next(e); }
@@ -254,7 +258,15 @@ app.use((err,_req,res,_next)=>{
 });
 
 if (require.main === module) {
-  initDatabase().then(()=>app.listen(PORT,'0.0.0.0',()=>console.log('ARCHVISION server listening on ' + PORT)))
+  initDatabase().then(()=>{
+    void telegramBot.processPending(pool);
+    const server=app.listen(PORT,'0.0.0.0',()=>{
+      console.log('ARCHVISION server listening on ' + PORT);
+      const publicUrl=process.env.RENDER_EXTERNAL_URL;
+      if(publicUrl) telegramBot.registerWebhook(publicUrl).then(()=>console.log('Telegram admin webhook connected.')).catch(error=>console.error('Telegram webhook setup failed:',error.message));
+      else console.log('RENDER_EXTERNAL_URL is missing; Telegram commands need a public HTTPS URL.');
+    });
+  })
     .catch(error=>{console.error('Startup failed:',error.message);process.exit(1);});
 }
 module.exports={app,initDatabase,passwordHash,hashToken,sendTelegram,deliverInquiry};

@@ -15,11 +15,11 @@ services:
         fromDatabase:
           name: archvision7-db
           property: connectionString
-      - key: ADMIN_SETUP_TOKEN
-        generateValue: true
       - key: BOT_TOKEN
         sync: false
       - key: CHAT_ID
+        sync: false
+      - key: ADMIN_USER_ID
         sync: false
       - key: PGSSL
         value: "false"
