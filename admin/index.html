@@ -12,6 +12,7 @@
   <section id="auth" class="auth">
     <div class="brand">ARCHVISION.7 / ADMIN</div><h1>Admin panel</h1>
     <p class="muted">Loyihalar va murojaatlarni boshqarish.</p>
+    <div id="staticWarning" class="notice hidden" role="alert"></div>
     <form id="loginForm" class="stack">
       <label for="username">Login</label><input id="username" autocomplete="username" required minlength="3">
       <label for="password">Parol</label><input id="password" type="password" autocomplete="current-password" required>
@@ -74,6 +75,14 @@
     $('#contentForm').addEventListener('submit',async e=>{e.preventDefault();const data=Object.fromEntries(new FormData(e.currentTarget));try{await api('/api/admin/content',{method:'PUT',body:JSON.stringify(data)});$('#contentStatus').textContent='Saqlandi.';}catch(x){$('#contentStatus').textContent=x.message;}});
     $('#passwordForm').addEventListener('submit',async e=>{e.preventDefault();try{const r=await api('/api/admin/password',{method:'POST',body:JSON.stringify(Object.fromEntries(new FormData(e.currentTarget)))});$('#settingsStatus').textContent=r.message;showAuth(r.message);}catch(x){$('#settingsStatus').textContent=x.message;}});
     $$('[data-close]').forEach(b=>b.onclick=()=>$('#'+b.dataset.close).close());
-    enter();
+    if (location.hostname.endsWith(".github.io")) {
+      $('#staticWarning').textContent = 'GitHub Pages faqat statik saytni ko‘rsatadi. Parol yoki sozlash tokenini bu yerga kiritmang. Backendni Render’ga joylang va admin panelni Render manzilidan oching.';
+      $('#staticWarning').classList.remove('hidden');
+      $('#loginForm').classList.add('hidden');
+      $('details').classList.add('hidden');
+    } else {
+      enter();
+    }
   </script>
 </body></html>
+
