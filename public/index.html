@@ -1,0 +1,162 @@
+
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="ARCHVISION.7 — Zamonaviy arxitektura va dizayn studiyasi.">
+  <title>ARCHVISION.7 — Architecture Studio</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<header class="header">
+  <a href="#" class="logo">ARCHVISION<span>.7</span></a>
+
+  <nav class="nav" id="nav">
+    <a href="#home" data-i18n="home">Bosh sahifa</a>
+    <a href="#projects" data-i18n="projects">Loyihalar</a>
+    <a href="#services" data-i18n="services">Xizmatlar</a>
+    <a href="#about" data-i18n="about">Biz haqimizda</a>
+    <a href="#contact" data-i18n="contact">Aloqa</a>
+  </nav>
+
+  <div class="header-right">
+    <select id="language" aria-label="Tilni tanlash">
+      <option value="uz">UZ</option>
+      <option value="ru">RU</option>
+      <option value="en">EN</option>
+    </select>
+    <button class="menu-btn" id="menuBtn" aria-label="Menyu">☰</button>
+  </div>
+</header>
+
+<main>
+  <section class="hero" id="home">
+    <div class="hero-content">
+      <p class="eyebrow" data-i18n="eyebrow">ARXITEKTURA • DIZAYN • 3D</p>
+      <h1 data-i18n="heroTitle">Kelajakni<br>biz bilan <span>loyihalang.</span></h1>
+      <p class="hero-desc" data-i18n="heroDesc">
+        Har bir makonda o‘ziga xoslik. Har bir loyihada mukammallik.
+      </p>
+      <a href="#projects" class="primary-btn" data-i18n="explore">Loyihalarni ko‘rish ↗</a>
+    </div>
+    <div class="hero-bottom">
+      <span>ARCHITECTURE STUDIO</span>
+      <span>EST. 2026</span>
+      <span>01 — 04</span>
+    </div>
+  </section>
+
+  <section class="intro section">
+    <div class="section-label">01 / INTRODUCTION</div>
+    <div>
+      <h2 data-i18n="introTitle">Biz makonlarni emas, <span>kelajakni</span> yaratamiz.</h2>
+      <p data-i18n="introDesc">
+        ARCHVISION.7 — zamonaviy arxitektura, interyer va 3D vizualizatsiya orqali yangi imkoniyatlarni yaratuvchi ijodiy platforma.
+      </p>
+    </div>
+  </section>
+
+  <section class="section projects" id="projects">
+    <div class="section-heading">
+      <div>
+        <div class="section-label">02 / PORTFOLIO</div>
+        <h2 data-i18n="projectTitle">Tanlangan loyihalar</h2>
+      </div>
+      <span class="muted">SELECTED WORKS — 2026</span>
+    </div>
+
+    <div class="filters">
+      <button class="filter active" data-filter="all">Barchasi</button>
+      <button class="filter" data-filter="house">Uylar</button>
+      <button class="filter" data-filter="interior">Interyer</button>
+      <button class="filter" data-filter="modern">Zamonaviy</button>
+    </div>
+
+    <div class="project-grid">
+      <article class="project-card" data-category="house modern">
+        <img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=1200" alt="Zamonaviy villa">
+        <div class="project-info">
+          <div><h3>Modern Residence</h3><p>Residential Architecture</p></div>
+          <span>↗</span>
+        </div>
+      </article>
+
+      <article class="project-card" data-category="interior">
+        <img src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?w=1200" alt="Zamonaviy interyer">
+        <div class="project-info">
+          <div><h3>Minimal Interior</h3><p>Interior Design</p></div>
+          <span>↗</span>
+        </div>
+      </article>
+
+      <article class="project-card" data-category="house">
+        <img src="https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea?w=1200" alt="Arxitektura loyihasi">
+        <div class="project-info">
+          <div><h3>Urban House</h3><p>Exterior Design</p></div>
+          <span>↗</span>
+        </div>
+      </article>
+
+      <article class="project-card" data-category="modern interior">
+        <img src="https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?w=1200" alt="Premium interyer">
+        <div class="project-info">
+          <div><h3>Pure Space</h3><p>Modern Architecture</p></div>
+          <span>↗</span>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section class="services section" id="services">
+    <div class="section-label">03 / WHAT WE DO</div>
+    <h2 data-i18n="serviceTitle">Bizning xizmatlarimiz</h2>
+
+    <div class="service-list">
+      <div class="service-item"><span>01</span><h3 data-i18n="s1">Arxitektura loyihalash</h3><span>↗</span></div>
+      <div class="service-item"><span>02</span><h3 data-i18n="s2">Interyer dizayni</h3><span>↗</span></div>
+      <div class="service-item"><span>03</span><h3 data-i18n="s3">Eksteryer dizayni</h3><span>↗</span></div>
+      <div class="service-item"><span>04</span><h3 data-i18n="s4">3D vizualizatsiya</h3><span>↗</span></div>
+    </div>
+  </section>
+
+  <section class="about section" id="about">
+    <div class="about-image">
+      <img src="https://images.unsplash.com/photo-1600607687644-c7171b42498f?w=1200" alt="Arxitektura">
+    </div>
+    <div class="about-text">
+      <div class="section-label">04 / ABOUT US</div>
+      <h2 data-i18n="aboutTitle">Har bir detalda <span>mukammallik.</span></h2>
+      <p data-i18n="aboutDesc">Bizning maqsadimiz — estetikani, qulaylikni va zamonaviy arxitekturani yagona makonda birlashtirish.</p>
+      <a href="#contact" class="text-link" data-i18n="contactUs">Biz bilan bog‘laning ↗</a>
+    </div>
+  </section>
+
+  <section class="contact section" id="contact">
+    <div class="section-label">05 / CONTACT</div>
+    <h2 data-i18n="contactTitle">Loyihangizni <span>boshlaymizmi?</span></h2>
+    <p data-i18n="contactDesc">G‘oyangizni biz bilan baham ko‘ring.</p>
+
+    <form id="contactForm">
+      <input type="text" id="name" placeholder="Ismingiz" required>
+      <input type="tel" id="phone" placeholder="Telefon raqamingiz" required>
+      <textarea id="message" placeholder="Loyihangiz haqida yozing..." required></textarea>
+      <button class="primary-btn" type="submit" data-i18n="send">Xabar yuborish ↗</button>
+    </form>
+    <p id="formStatus" class="form-status" aria-live="polite"></p>
+  </section>
+</main>
+
+<footer class="footer">
+  <a href="#" class="logo">ARCHVISION<span>.7</span></a>
+  <p>© 2026 ARCHVISION.7 — All rights reserved.</p>
+  <a href="https://www.instagram.com/archvision.7/" target="_blank" rel="noopener">Instagram ↗</a>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
